@@ -25,8 +25,7 @@ public class LoginPOM {
         driver = base.setupChromedriver();
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
-        // Launch browser
-        base.lounchBrowser(GlobalVariables.SOUCE_URL);
+
         // Get test data
         validUser = base.getJSONValue("LoginData","validUser","username");
         validPassword = base.getJSONValue("LoginData","validUser","password");
@@ -35,6 +34,7 @@ public class LoginPOM {
     }
     @AfterTest
     public void afterTest(){
+
         base.close();
     }
 
@@ -46,6 +46,9 @@ public class LoginPOM {
         3- click login button
         4- Validate user is logged
         */
+        // Launch browser
+        base.lounchBrowser(GlobalVariables.SOUCE_URL);
+
         loginPage.loginSauce(validUser, validPassword);
 
         Assert.assertTrue(productsPage.isUserLogged(),"Validate user is logged");
@@ -59,6 +62,8 @@ public class LoginPOM {
         3- click login button
         4- Validate error message
         */
+        // Launch browser
+        base.lounchBrowser(GlobalVariables.SOUCE_URL);
 
         String expectedResult = "Email and Password Doesn't match";
 
