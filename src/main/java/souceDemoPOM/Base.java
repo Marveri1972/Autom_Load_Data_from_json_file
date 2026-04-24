@@ -61,6 +61,7 @@ public class Base {
     public void type(String inputText, By locator){
         try {
             driver.findElement(locator).sendKeys(inputText);
+            
         }catch (NoSuchElementException e){
             e.printStackTrace();
         }
@@ -142,5 +143,6 @@ public class Base {
         }
 
     }
+
 }
 
